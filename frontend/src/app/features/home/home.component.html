@@ -1,0 +1,54 @@
+<section class="home">
+  <h1>Buscador de libros</h1>
+
+  <!-- Formulario de busqueda: caja de texto + boton -->
+  <form class="search" (ngSubmit)="search()">
+    <input
+      type="text"
+      name="term"
+      [(ngModel)]="term"
+      placeholder="Busca por titulo, autor o genero..."
+      autocomplete="off"
+    />
+    <button type="submit">Buscar</button>
+  </form>
+
+  <p *ngIf="loading" class="hint">Cargando...</p>
+  <p *ngIf="error" class="error">{{ error }}</p>
+
+  <!-- Listado de resultados con icono de favorito -->
+  <div class="grid" *ngIf="!loading">
+    <article class="card" *ngFor="let book of books">
+      <img [src]="book.cover" [alt]="book.title" class="cover" />
+      <div class="info">
+        <h3>{{ book.title }}</h3>
+        <p class="author">{{ book.author }}</p>
+        <span class="genre">{{ book.genre }} · {{ book.year }}</span>
+      </div>
+      <!-- Icono para guardar como favorito -->
+      <button
+        class="fav-btn"
+        [class.active]="isFavorite(book.id)"
+        (click)="toggleFavorite(book)"
+        [title]="isFavorite(book.id) ? 'Quitar de favoritos' : 'Guardar como favorito'"
+      >
+        {{ isFavorite(book.id) ? '★' : '☆' }}
+      </button>
+    </article>
+
+    <p *ngIf="books.length === 0" class="hint">Sin resultados para tu busqueda.</p>
+  </div>
+
+  <!-- Lista "Leyendo ahora": se actualiza reactivamente con el select del store de Redux -->
+  <aside class="reading">
+    <h2>Leyendo ahora <span class="badge">{{ (reading$ | async)?.length || 0 }}</span></h2>
+    <ul>
+      <li *ngFor="let book of reading$ | async">
+        <strong>{{ book.title }}</strong> — {{ book.author }}
+      </li>
+    </ul>
+    <p *ngIf="(reading$ | async)?.length === 0" class="hint">
+      Aun no marcas libros con "Leer ahora" (desde la seccion Favoritos).
+    </p>
+  </aside>
+</section>

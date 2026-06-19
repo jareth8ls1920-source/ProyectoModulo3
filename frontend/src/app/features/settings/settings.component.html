@@ -1,0 +1,35 @@
+<section class="settings">
+  <h1>Settings</h1>
+
+  <!-- Pantalla donde el usuario edita su nombre y se persiste en LocalStorage -->
+  <div class="card">
+    <h2>Nombre de usuario</h2>
+    <p class="hint">Se guarda en LocalStorage y persiste al recargar la app.</p>
+
+    <form (ngSubmit)="save()">
+      <input
+        type="text"
+        name="username"
+        [(ngModel)]="username"
+        placeholder="Escribe tu nombre..."
+        autocomplete="off"
+      />
+      <button type="submit">Guardar</button>
+    </form>
+
+    <p *ngIf="saved" class="ok">✔ Nombre guardado correctamente.</p>
+  </div>
+
+  <!-- Lectura de la configuracion de la app (AppSettings) -->
+  <div class="card">
+    <h2>Configuracion del API</h2>
+    <ul class="config">
+      <li><strong>Usar Ngrok:</strong> {{ appSettings.useNgrok ? 'Si' : 'No (local)' }}</li>
+      <li><strong>URL Ngrok:</strong> {{ appSettings.ngrokUrl }}</li>
+      <li><strong>URL local:</strong> {{ appSettings.localApiUrl }}</li>
+    </ul>
+    <p class="hint">
+      Edita estos valores en <code>src/app/core/config/app-settings.ts</code>.
+    </p>
+  </div>
+</section>

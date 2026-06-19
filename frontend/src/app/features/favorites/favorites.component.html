@@ -1,0 +1,22 @@
+<section class="favorites">
+  <h1>Mis favoritos</h1>
+
+  <p *ngIf="(favorites$ | async)?.length === 0" class="hint">
+    Todavia no tienes favoritos. Marca libros con la estrella ☆ en el Inicio.
+  </p>
+
+  <ul class="list">
+    <li class="item" *ngFor="let book of favorites$ | async">
+      <img [src]="book.cover" [alt]="book.title" class="cover" />
+      <div class="info">
+        <h3>{{ book.title }}</h3>
+        <p class="author">{{ book.author }}</p>
+      </div>
+      <div class="actions">
+        <!-- Boton "Leer ahora": despacha la action al store de Redux -->
+        <button class="read-btn" (click)="readNow(book)">📖 Leer ahora</button>
+        <button class="remove-btn" (click)="remove(book)" title="Quitar de favoritos">✕</button>
+      </div>
+    </li>
+  </ul>
+</section>

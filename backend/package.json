@@ -1,0 +1,18 @@
+{
+  "name": "proyecto-modulo3-backend",
+  "version": "1.0.0",
+  "description": "Webservice Express con filtrado por querystring para el Proyecto Modulo 3",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["express", "api", "ngrok", "angular"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

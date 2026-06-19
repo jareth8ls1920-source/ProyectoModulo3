@@ -1,0 +1,26 @@
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📚</span>
+      <span>Biblioteca PM3</span>
+    </div>
+
+    <nav class="nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      <a routerLink="/favoritos" routerLinkActive="active">Favoritos</a>
+      <a routerLink="/settings" routerLinkActive="active">Settings</a>
+    </nav>
+
+    <div class="user">
+      👤 {{ username$ | async }}
+    </div>
+  </header>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="footer">
+    Proyecto Modulo 3 · Angular + Express + Redux (NgRx)
+  </footer>
+</div>

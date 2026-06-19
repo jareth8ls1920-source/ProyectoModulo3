@@ -1,0 +1,14 @@
+# Dependencias
+node_modules/
+
+# Build Angular
+frontend/dist/
+frontend/.angular/
+
+# Logs y entorno
+*.log
+.env
+
+# Sistema
+.DS_Store
+Thumbs.db
